@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Eliminasi Level Sulit</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f6fb;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+.step{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.math{
+font-size:28px;
+font-weight:bold;
+text-align:center;
+margin:20px;
+}
+
+.option{
+padding:12px;
+background:#eef4ff;
+margin:10px 0;
+border-radius:10px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#dbe8ff;
+}
+
+input{
+padding:10px;
+font-size:18px;
+width:120px;
+text-align:center;
+}
+
+button{
+padding:10px 20px;
+background:#2ecc71;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.benar{
+background:#d4edda;
+color:#155724;
+padding:12px;
+border-radius:8px;
+margin-top:10px;
+}
+
+.salah{
+background:#f8d7da;
+color:#721c24;
+padding:12px;
+border-radius:8px;
+margin-top:10px;
+}
+
+.hint{
+background:#fff3cd;
+color:#856404;
+padding:12px;
+border-radius:8px;
+margin-top:10px;
+}
+
+.progress{
+height:20px;
+background:#ddd;
+border-radius:10px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#2ecc71;
+transition:.5s;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🏆 LEVEL SULIT - Menemukan Eliminasi</h1>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<!-- STEP 1 -->
+
+<div class="step active" id="s1">
+
+<div class="math">
+2x + 3y = 17
+</div>
+
+<div class="math">
+3x + 2y = 18
+</div>
+
+<h3>Variabel mana yang ingin dihilangkan?</h3>
+
+<div class="option" onclick="pilihVariabel()">x</div>
+<div class="option" onclick="pilihVariabel()">y</div>
+
+<div id="f1"></div>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div class="step" id="s2">
+
+<h3>
+Agar koefisien x pada persamaan pertama menjadi 6,
+persamaan pertama harus dikali berapa?
+</h3>
+
+<div class="option" onclick="cek2(2)">2</div>
+<div class="option" onclick="cek2(3)">3</div>
+<div class="option" onclick="cek2(6)">6</div>
+
+<div id="f2"></div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="step" id="s3">
+
+<h3>
+Agar koefisien x pada persamaan kedua menjadi 6,
+persamaan kedua harus dikali berapa?
+</h3>
+
+<div class="option" onclick="cek3(2)">2</div>
+<div class="option" onclick="cek3(3)">3</div>
+<div class="option" onclick="cek3(6)">6</div>
+
+<div id="f3"></div>
+
+</div>
+
+<!-- STEP 4 -->
+
+<div class="step" id="s4">
+
+<h3>
+Lengkapi persamaan baru:
+</h3>
+
+<div class="math">
+___x + ___y = 51
+</div>
+
+<input id="a1" placeholder="x">
+<input id="a2" placeholder="y">
+
+<br><br>
+
+<button onclick="cek4()">
+Periksa
+</button>
+
+<div id="f4"></div>
+
+</div>
+
+<!-- STEP 5 -->
+
+<div class="step" id="s5">
+
+<h3>
+Lengkapi persamaan kedua:
+</h3>
+
+<div class="math">
+___x + ___y = 36
+</div>
+
+<input id="a3" placeholder="x">
+<input id="a4" placeholder="y">
+
+<br><br>
+
+<button onclick="cek5()">
+Periksa
+</button>
+
+<div id="f5"></div>
+
+</div>
+
+<!-- STEP 6 -->
+
+<div class="step" id="s6">
+
+<h3>
+Agar x hilang, operasi apa yang digunakan?
+</h3>
+
+<div class="option" onclick="cek6('jumlah')">
+Jumlahkan
+</div>
+
+<div class="option" onclick="cek6('kurang')">
+Kurangkan
+</div>
+
+<div id="f6"></div>
+
+</div>
+
+<!-- STEP 7 -->
+
+<div class="step" id="s7">
+
+<div class="math">
+9y - 4y = ?
+</div>
+
+<input id="a5">
+
+<button onclick="cek7()">
+Periksa
+</button>
+
+<div id="f7"></div>
+
+</div>
+
+<!-- STEP 8 -->
+
+<div class="step" id="s8">
+
+<div class="math">
+51 - 36 = ?
+</div>
+
+<input id="a6">
+
+<button onclick="cek8()">
+Periksa
+</button>
+
+<div id="f8"></div>
+
+</div>
+
+<!-- STEP 9 -->
+
+<div class="step" id="s9">
+
+<div class="math">
+5y = 15
+</div>
+
+<h3>Berapa nilai y ?</h3>
+
+<input id="a7">
+
+<button onclick="cek9()">
+Periksa
+</button>
+
+<div id="f9"></div>
+
+</div>
+
+<!-- STEP 10 -->
+
+<div class="step" id="s10">
+
+<div class="math">
+2x + 3(3) = 17
+</div>
+
+<div class="math">
+2x + 9 = 17
+</div>
+
+<h3>Berapa nilai 2x ?</h3>
+
+<input id="a8">
+
+<button onclick="cek10()">
+Periksa
+</button>
+
+<div id="f10"></div>
+
+</div>
+
+<!-- STEP 11 -->
+
+<div class="step" id="s11">
+
+<div class="math">
+2x = 8
+</div>
+
+<h3>Berapa nilai x ?</h3>
+
+<input id="a9">
+
+<button onclick="cek11()">
+Periksa
+</button>
+
+<div id="f11"></div>
+
+</div>
+
+<!-- STEP 12 -->
+
+<div class="step" id="s12">
+
+<h2>🎉 SELAMAT</h2>
+
+<div class="math">
+x = 4
+</div>
+
+<div class="math">
+y = 3
+</div>
+
+<p>
+Kamu berhasil menemukan sendiri metode eliminasi
+dengan menyamakan koefisien terlebih dahulu.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll('.step')
+.forEach(x=>x.classList.remove('active'));
+
+document.getElementById(id)
+.classList.add('active');
+}
+
+function progress(v){
+document.getElementById('bar').style.width=v+'%';
+}
+
+function pilihVariabel(){
+f1.innerHTML='<div class="benar">✅ Bagus! Kita akan menghilangkan x.</div>';
+progress(10);
+setTimeout(()=>show('s2'),1500);
+}
+
+function cek2(n){
+if(n==3){
+f2.innerHTML='<div class="benar">✅ Benar!</div>';
+progress(20);
+setTimeout(()=>show('s3'),1500);
+}else{
+f2.innerHTML='<div class="salah">❌ Salah</div><div class="hint">2 × ? = 6</div>';
+}
+}
+
+function cek3(n){
+if(n==2){
+f3.innerHTML='<div class="benar">✅ Benar!</div>';
+progress(30);
+setTimeout(()=>show('s4'),1500);
+}else{
+f3.innerHTML='<div class="salah">❌ Salah</div><div class="hint">3 × ? = 6</div>';
+}
+}
+
+function cek4(){
+if(a1.value=="6" && a2.value=="9"){
+f4.innerHTML='<div class="benar">✅ Tepat!</div>';
+progress(45);
+setTimeout(()=>show('s5'),1500);
+}else{
+f4.innerHTML='<div class="salah">❌ Periksa kembali hasil perkalian.</div>';
+}
+}
+
+function cek5(){
+if(a3.value=="6" && a4.value=="4"){
+f5.innerHTML='<div class="benar">✅ Tepat!</div>';
+progress(55);
+setTimeout(()=>show('s6'),1500);
+}else{
+f5.innerHTML='<div class="salah">❌ Periksa kembali hasil perkalian.</div>';
+}
+}
+
+function cek6(op){
+if(op=="kurang"){
+f6.innerHTML='<div class="benar">✅ Benar! 6x−6x=0</div>';
+progress(65);
+setTimeout(()=>show('s7'),1500);
+}else{
+f6.innerHTML='<div class="salah">❌ Jika dijumlahkan, x tidak hilang.</div>';
+}
+}
+
+function cek7(){
+if(a5.value=="5y"){
+f7.innerHTML='<div class="benar">✅ Benar!</div>';
+progress(75);
+setTimeout(()=>show('s8'),1500);
+}else{
+f7.innerHTML='<div class="salah">❌ 9y−4y = 5y</div>';
+}
+}
+
+function cek8(){
+if(a6.value=="15"){
+f8.innerHTML='<div class="benar">✅ Benar!</div>';
+progress(82);
+setTimeout(()=>show('s9'),1500);
+}else{
+f8.innerHTML='<div class="salah">❌ Hitung kembali.</div>';
+}
+}
+
+function cek9(){
+if(a7.value=="3"){
+f9.innerHTML='<div class="benar">✅ y = 3</div>';
+progress(90);
+setTimeout(()=>show('s10'),1500);
+}else{
+f9.innerHTML='<div class="salah">❌ 15 dibagi 5 = ?</div>';
+}
+}
+
+function cek10(){
+if(a8.value=="8"){
+f10.innerHTML='<div class="benar">✅ Tepat!</div>';
+progress(95);
+setTimeout(()=>show('s11'),1500);
+}else{
+f10.innerHTML='<div class="salah">❌ 17−9 = ?</div>';
+}
+}
+
+function cek11(){
+if(a9.value=="4"){
+f11.innerHTML='<div class="benar">🎉 Hebat! x = 4</div>';
+progress(100);
+setTimeout(()=>show('s12'),1500);
+}else{
+f11.innerHTML='<div class="salah">❌ 8 dibagi 2 = ?</div>';
+}
+}
+
+</script>
+
+</body>
+</html>
